@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <script src="~/kaiadmin/assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+            google: { families: ["Public Sans:300,400,500,600,700"] },
+            custom: {
+                families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands", "simple-line-icons"],
+                urls: ["~/kaiadmin/assets/css/fonts.min.css"],
+            },
+            active: function () { sessionStorage.fonts = true; },
+        });
+    </script>
+
+    <link rel="stylesheet" href="~/kaiadmin/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/kaiadmin/assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="~/kaiadmin/assets/css/kaiadmin.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+    <div class="wrapper">
+
+        <!-- Sidebar -->
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <div class="logo-header" data-background-color="white">
+                    <a href="@Url.Action("Index", "Home")" class="logo">
+                        <img src="~/img/core-img/logo.png" alt="Logo" class="navbar-brand" style="height: 40px;" />
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "Dashboard" ? "active" : "")">
+                            <a href="@Url.Action("Dashboard", "Admin")"><i class="fa fa-home"></i><p>Dashboard</p></a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Room" ? "active" : "")">
+                            <a href="@Url.Action("Index", "Room")"><i class="fa fa-bed"></i><p>Rooms</p></a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "RoomType" ? "active" : "")">
+                            <a href="@Url.Action("Index", "RoomType")"><i class="fa fa-building"></i>Room Types</p></a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "Account" ? "active" : "")">
+                            <a href="@Url.Action("Account", "Account")"><i class="fa fa-users"></i><p>Accounts</p></a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "AccountType" ? "active" : "")">
+                            <a href="@Url.Action("AccountType", "Account")"><i class="fa fa-user-plus"></i><p>Account Types</p></a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Booking" ? "active" : "")">
+                            <a href="@Url.Action("Index", "Booking")"><i class="fa fa-calendar"></i><p>Bookings</p></a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Payment" ? "active" : "")">
+                            <a href="@Url.Action("Index", "Payment")"><i class="fa fa-credit-card"></i><p>Payments</p></a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Admin" && ViewContext.RouteData.Values["Action"]?.ToString() == "Reviews" ? "active" : "")">
+                            <a href="@Url.Action("Index", "Review")">
+                                <i class="fa fa-star text-warning"></i>
+                                <p>User Reviews</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- End Sidebar -->
+
+        <div class="main-panel">
+            <!-- Header khi sidebar collapse -->
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <div class="logo-header" data-background-color="dark">
+                        <a href="@Url.Action("Dashboard", "Admin")" class="logo">
+                            <img src="~/img/core-img/logo.png" alt="Logo" class="navbar-brand" height="36" />
+                        </a>
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="navbar navbar-header navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            <li class="nav-item topbar-user dropdown hidden-caret">
+                                <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                                    <div class="avatar-sm">
+                                        <img src="~/kaiadmin/assets/img/profile.jpg" alt="..." class="avatar-img rounded-circle" />
+                                    </div>
+                                    <span class="profile-username">
+                                        <span class="op-7">Hi,</span> <span class="fw-bold">@User.Identity.Name</span>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                    <div class="dropdown-user-scroll scrollbar-outer">
+                                        <li>
+                                            <div class="user-box">
+                                                <div class="avatar-lg">
+                                                    <img src="~/kaiadmin/assets/img/profile.jpg" alt="profile" class="avatar-img rounded" />
+                                                </div>
+                                                <div class="u-text">
+                                                    <h4>@User.Identity.Name</h4>
+                                                    <p class="text-muted">@User.Identity.Name</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li><div class="dropdown-divider"></div></li>
+                                        <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Logout</a></li>
+                                     </div>
+                                 </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+        <div class="container">
+            <div class="page-inner">
+                <div class="row">
+                    <div class="col-md-12">
+                        @RenderBody()
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+                <div class="copyright">
+                    @DateTime.Now.Year © Hotel Booking Admin Panel - Made with <i class="fa fa-heart text-danger"></i> by Group
+                </div>
+            </div>
+        </footer>
+    </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/kaiadmin/assets/js/core/popper.min.js"></script>
+    <script src="~/kaiadmin/assets/js/kaiadmin.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "4000"
+        }
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          if ($('#receptionistTable').length === 0) return;
+
+          const table = $('#receptionistTable').DataTable({
+            ajax: {
+              url: '/api/receptionists',
+              dataSrc: ''
+            },
+            columns: [
+              { data: 'fullName' },
+              { data: 'phone' },
+              { data: 'email' },
+              { data: 'shift' },
+              {
+                data: null,
+                orderable: false,
+                className: "text-center",
+                render: () => '<button class="btn btn-link btn-primary edit-btn"><i class="fa fa-edit"></i></button>' +
+                              '<button class="btn btn-link btn-danger delete-btn"><i class="fa fa-times"></i></button>'
+              }
+            ]
+          });
+
+          $(document).on('click', '#saveAdd', function () {
+            const data = {
+              FullName: $('#addFullName').val().trim(),
+              Phone: $('#addPhone').val().trim(),
+              Email: $('#addEmail').val().trim(),
+              Shift: $('#addShift').val().trim(),
+              Username: $('#addUsername').val().trim()
+            };
+
+            if (!data.FullName || !data.Phone || !data.Email || !data.Shift || !data.Username) {
+              toastr.warning('Please fill all infomation!');
+              return;
+            }
+
+            fetch('/api/receptionists', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+            })
+            .then(r => !r.ok ? r.text().then(t => { throw new Error(t) }) : r.json())
+            .then(newRecep => {
+              $('#addModal').modal('hide');
+              $('#addForm')[0].reset();
+              table.row.add(newRecep).draw(false);
+              toastr.success('Add sucessfully!');
+            })
+            .catch(err => toastr.error('Lỗi: ' + err.message));
+          });
+
+          $(document).on('click', '.edit-btn', function () {
+            const row = table.row($(this).parents('tr')).data();
+            $('#editId').val(row.ReceptionistId);
+            $('#editFullName').val(row.FullName);
+            $('#editPhone').val(row.Phone);
+            $('#editEmail').val(row.Email);
+            $('#editShift').val(row.Shift);
+            $('#editModal').modal('show');
+          });
+
+          $(document).on('click', '#saveEdit', function () {
+            const id = $('#editId').val();
+            const data = {
+              ReceptionistId: parseInt(id),
+              FullName: $('#editFullName').val().trim(),
+              Phone: $('#editPhone').val().trim(),
+              Email: $('#editEmail').val().trim(),
+              Shift: $('#editShift').val().trim()
+            };
+
+            fetch(`/api/receptionists/${id}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+            })
+            .then(r => r.ok ? r : Promise.reject())
+            .then(() => {
+              $('#editModal').modal('hide');
+              table.ajax.reload();
+              toastr.success('Update sucessfully!');
+            })
+            .catch(() => toastr.error('Update failed!'));
+          });
+
+          $(document).on('click', '.delete-btn', function () {
+            const row = table.row($(this).parents('tr'));
+            const data = row.data();
+            if (confirm(`Delete receptionist "${data.fullName}"?`)) {
+              fetch(`/api/receptionists/${data.receptionistId}`, { method: 'DELETE' })
+                .then(r => r.ok ? row.remove().draw() : Promise.reject())
+                .then(() => toastr.success('Delete sucessfully!'))
+                .catch(() => toastr.error('Delete failed!'));
+            }
+          });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

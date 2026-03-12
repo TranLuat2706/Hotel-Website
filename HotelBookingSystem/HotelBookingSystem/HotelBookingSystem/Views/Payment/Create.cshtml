@@ -1,0 +1,144 @@
+@{
+    ViewData["Title"] = "Thanh toán";
+    var booking = ViewBag.Booking as HotelBookingSystem.Models.Booking;
+    var alreadyPaid = (decimal)ViewBag.AlreadyPaid;
+    var total = (decimal)ViewBag.Total;
+    var due = (decimal)ViewBag.Due;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"> Payment</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Thông tin booking -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Booking Information</h5>
+                            <p><strong>Booking ID:</strong> #@booking?.BookingId</p>
+                            <p><strong>Room:</strong> @booking?.Room?.RoomNumber - @booking?.Room?.RoomType?.RoomTypeName</p>
+                            <p><strong>Check-in:</strong> @booking?.CheckIn?.ToString("MM/dd/yyyy")</p>
+                            <p><strong>Check-out:</strong> @booking?.CheckOut?.ToString("MM/dd/yyyy")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Payment Information</h5>
+                            <p><strong>Total:</strong> <span class="text-primary">$@total.ToString("N0")</span></p>
+                            <p><strong>Paid:</strong> <span class="text-success">$@alreadyPaid.ToString("N0")</span></p>
+                            <p><strong>Due:</strong> <span class="text-danger">$@due.ToString("N0")</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="mb-4">
+                        <label class="form-label">Payment Progress</label>
+                        <div class="progress" style="height: 25px;">
+                            @{
+                                var percentage = total > 0 ? Math.Round((alreadyPaid / total) * 100, 1) : 0;
+                            }
+                            <div class="progress-bar bg-success" role="progressbar"
+                                 style="width: @percentage%"
+                                 aria-valuenow="@percentage" aria-valuemin="0" aria-valuemax="100">
+                                @percentage%
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form thanh toán -->
+                    <form asp-action="Create" method="post">
+                        <input type="hidden" name="bookingId" value="@booking?.BookingId" />
+
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">
+                                <i class="fas fa-money-bill-wave"></i> Payment Amount
+                            </label>
+                            <div class="input-group">
+                                <input type="number"
+                                       class="form-control"
+                                       id="amount"
+                                       name="amount"
+                                       step="1"
+                                       min="1"
+                                       max="@due"
+                                       value="@due"
+                                       required />
+                                <span class="input-group-text">$</span>
+                            </div>
+                            <div class="form-text">
+                                Maximum: $@due.ToString("N0")
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-payment"></i> Payment Method
+                            </label>
+                            <div class="form-control-plaintext">
+                                <span class="badge bg-info">Manual Payment</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-controller="Booking" asp-action="Details" asp-route-id="@booking?.BookingId"
+                               class="btn btn-secondary me-md-2" style="margin-right:20px">Back
+                            </a>
+                            <button type="submit" class="btn btn-success">Confirm Payment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Lịch sử thanh toán -->
+            @if (booking?.Payments?.Any() == true)
+            {
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-history"></i> Payment History</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Payment Date</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var payment in booking.Payments.OrderByDescending(p => p.PaymentDate))
+                                    {
+                                        <tr>
+                                            <td>@payment.PaymentDate?.ToString("MM/dd/yyyy HH:mm")</td>
+                                            <td class="text-success">$@payment.Amount?.ToString("N0")</td>
+                                            <td>
+                                                <span class="badge bg-secondary">@payment.PaymentMethod</span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Format số tiền khi nhập
+        document.getElementById('amount').addEventListener('input', function() {
+            var value = this.value.replace(/\D/g, '');
+            var due = @due;
+            
+            if (value > due) {
+                this.value = due;
+            }
+        });
+    </script>
+}

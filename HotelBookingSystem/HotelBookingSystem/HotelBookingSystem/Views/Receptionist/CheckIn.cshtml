@@ -1,0 +1,134 @@
+@model List<HotelBookingSystem.Models.Booking>
+@{
+    Layout = "_ReceptionistLayout";
+    ViewData["Title"] = "Check-In Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Check-In Management</h2>
+    <a href="@Url.Action("Dashboard")" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Today's Check-ins - @DateTime.Today.ToString("MMMM dd, yyyy")</h5>
+    </div>
+    <div class="card-body">
+        @if(Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Guest Information</th>
+                            <th>Room Details</th>
+                            <th>Check-in Date</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var booking in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge bg-primary">#@booking.BookingId</span>
+                                </td>
+                                <td>
+                                    <strong>@booking.UsernameNavigation?.Username</strong><br>
+                                    <small class="text-muted">@booking.UsernameNavigation?.AccountType?.AccountTypeName</small>
+                                </td>
+                                <td>
+                                    <strong>Room @booking.Room?.RoomNumber</strong><br>
+                                    <small class="text-muted">@booking.Room?.RoomType?.RoomTypeName</small>
+                                </td>
+                                <td>
+                                    <strong>@booking.CheckIn?.ToString("MMM dd, yyyy")</strong>
+                                </td>
+                                <td>
+                                    <span class="text-success fw-bold">@booking.TotalPrice?.ToString("C")</span>
+                                </td>
+                                <td>
+                                    @if(booking.Room?.IsAvailable == false)
+                                    {
+                                        <span class="badge bg-success">Already Checked In</span>
+                                    }
+                                    else if(booking.BookingStatusId == 2)
+                                    {
+                                        <span class="badge bg-warning">Ready for Check-in</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@booking.BookingStatus?.StatusName</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if(booking.Room?.IsAvailable != false && booking.BookingStatusId == 2)
+                                    {
+                                        <form asp-action="ProcessCheckIn" method="post" style="display:inline;" 
+                                              onsubmit="return confirm('Confirm check-in for Booking #@booking.BookingId?')">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="bookingId" value="@booking.BookingId" />
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                <i class="fas fa-sign-in-alt"></i> Check In
+                                            </button>
+                                        </form>
+                                    }
+                                    
+                                    <a href="@Url.Action("Details", "Booking", new { id = booking.BookingId })" 
+                                       class="btn btn-outline-info btn-sm">
+                                        <i class="fas fa-eye"></i> Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                <h5>No Check-ins Today</h5>
+                <p>There are no scheduled check-ins for today.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h4>@(Model?.Where(b => b.Room?.IsAvailable == false).Count() ?? 0)</h4>
+                <p>Completed Check-ins</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h4>@(Model?.Where(b => b.Room?.IsAvailable != false && b.BookingStatusId == 2).Count() ?? 0)</h4>
+                <p>Pending Check-ins</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h4>@(Model?.Count ?? 0)</h4>
+                <p>Total Today</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+}

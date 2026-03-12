@@ -1,0 +1,103 @@
+﻿@model HotelBookingSystem.Models.Booking
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0"><i class="fas fa-receipt"></i> Checkout</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    <h5 class="mb-3"> Booking Information</h5>
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Room</th>
+                                <td>@Model.Room?.RoomNumber (@Model.Room?.RoomType?.RoomTypeName)</td>
+                            </tr>
+                            <tr>
+                                <th>Check-in</th>
+                                <td>@Model.CheckIn?.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                            <tr>
+                                <th>Check-out</th>
+                                <td>@Model.CheckOut?.ToString("dd/MM/yyyy")</td>
+                            </tr>
+                            <tr>
+                                <th>Guests</th>
+                                <td>@Model.NumAdults Adults, @Model.NumChildren Children</td>
+                            </tr>
+                            <tr class="table-info">
+                                <th>Total Price</th>
+                                <td><strong>@Model.TotalPrice?.ToString("N0") VNĐ</strong></td>
+                            </tr>
+                            <tr class="table-warning">
+                                <th>⭐ Deposit Required (30%)</th>
+                                <td><strong class="text-danger">@Model.DepositAmount?.ToString("N0") VNĐ</strong></td>
+                            </tr>
+                            <tr>
+                                <th>📅 Booking Date</th>
+                                <td>@(Model.BookingDate?.ToString("dd/MM/yyyy HH:mm:ss") ?? DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"))</td>
+                            </tr>
+                            <tr class="table-warning">
+                                <th>⏰ Deposit Deadline</th>
+                                <td class="text-warning">
+                                    <strong>@Model.DepositDeadline?.ToString("dd/MM/yyyy HH:mm")</strong>
+                                    <br/><small>⚠️ Pay deposit within 24 hours to confirm booking!</small>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>💳 Full Payment Deadline</th>
+                                <td class="text-info">
+                                    <strong>@Model.PaymentDeadline?.ToString("dd/MM/yyyy HH:mm")</strong>
+                                    <br/><small class="text-muted">(Pay remaining amount 48 hours before check-in)</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    @if (TempData["DepositInfo"] != null)
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fa fa-info-circle"></i> @TempData["DepositInfo"]
+                        </div>
+                    }
+
+                    <form asp-action="ConfirmBooking" asp-controller="Booking" method="post" class="mt-4">
+                        <input type="hidden" name="bookingId" value="@Model.BookingId" />
+
+                        <div class="form-group mb-3">
+                            
+                            <div class="row">
+                                <label style="margin-left:20px; margin-right:10px;"> Payment Method</label>
+                                <select name="paymentMethod" class="form-select">
+                                <option value="Cash"> Cash</option>
+                                <option value="Credit Card"> Credit Card</option>
+                                <option value="Paypal"> Paypal</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between gap-2">
+                            <button type="submit" name="actionType" value="Book" class="btn btn-secondary btn-lg">
+                                Book Only
+                            </button>
+                            <button type="submit" name="actionType" value="PayDeposit" class="btn btn-warning btn-lg">
+                                 Pay Deposit (30%)
+                            </button>
+                            <button type="submit" name="actionType" value="Pay" class="btn btn-success btn-lg">
+                                 Pay Full
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

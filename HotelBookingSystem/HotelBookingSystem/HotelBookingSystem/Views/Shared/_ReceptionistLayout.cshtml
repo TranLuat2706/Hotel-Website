@@ -1,0 +1,203 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>@ViewData["Title"] - Receptionist Panel</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <!-- Font Awesome + Google Fonts -->
+    <script src="~/kaiadmin/assets/js/plugin/webfont/webfont.min.js"></script>
+    <script>
+        WebFont.load({
+            google: { families: ["Public Sans:300,400,500,600,700"] },
+            custom: {
+                families: ["Font Awesome 5 Solid", "Font Awesome 5 Regular", "Font Awesome 5 Brands"],
+                urls: ["~/kaiadmin/assets/css/fonts.min.css"]
+            },
+            active: () => sessionStorage.fonts = true
+        });
+    </script>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="~/kaiadmin/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/kaiadmin/assets/css/plugins.min.css" />
+    <link rel="stylesheet" href="~/kaiadmin/assets/css/kaiadmin.min.css" />
+
+    <style>
+        :root {
+            --kai-primary: #28a745; 
+            --kai-primary-light: #34ce57;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #28a745, #20c997) !important;
+        }
+
+        .logo-header {
+            background: white !important;
+        }
+
+        .nav-item.active a {
+            background: rgba(255,255,255,0.15) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar" data-background-color="dark">
+            <div class="sidebar-logo">
+                <div class="logo-header" data-background-color="white">
+                    <a href="@Url.Action("Dashboard", "Receptionist")" class="logo">
+                        <img src="~/img/core-img/logo.png" alt="Logo" class="navbar-brand" height="40" />
+                    </a>
+                    <div class="nav-toggle">
+                        <button class="btn btn-toggle toggle-sidebar">
+                            <i class="gg-menu-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-wrapper scrollbar scrollbar-inner">
+                <div class="sidebar-content">
+                    <ul class="nav nav-secondary">
+                        <li class="nav-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "Dashboard" ? "active" : "")">
+                            <a href="@Url.Action("Dashboard", "Receptionist")">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "CheckIn" ? "active" : "")">
+                            <a href="@Url.Action("CheckIn", "Receptionist")">
+                                <i class="fas fa-sign-in-alt"></i>
+                                <p>Check-In</p>
+                            </a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "CheckOut" ? "active" : "")">
+                            <a href="@Url.Action("CheckOut", "Receptionist")">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <p>Check-Out</p>
+                            </a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "ManageBookings" ? "active" : "")">
+                            <a href="@Url.Action("ManageBookings", "Receptionist")">
+                                <i class="fas fa-calendar-check"></i>
+                                <p>Manage Bookings</p>
+                            </a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "RoomStatus" ? "active" : "")">
+                            <a href="@Url.Action("RoomStatus", "Receptionist")">
+                                <i class="fas fa-door-open"></i>
+                                <p>Room Status</p>
+                            </a>
+                        </li>
+                        <li class="nav-item @(ViewContext.RouteData.Values["Action"]?.ToString() == "DailyReport" ? "active" : "")">
+                            <a href="@Url.Action("DailyReport", "Receptionist")">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <p>Daily Report</p>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <!-- End Sidebar -->
+
+        <div class="main-panel">
+            <div class="main-header">
+                <div class="main-header-logo">
+                    <div class="logo-header" data-background-color="dark">
+                        <a href="@Url.Action("Dashboard", "Receptionist")" class="logo">
+                            <img src="~/img/core-img/logo.png" alt="Logo" height="36" />
+                        </a>
+                        <div class="nav-toggle">
+                            <button class="btn btn-toggle toggle-sidebar">
+                                <i class="gg-menu-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="navbar navbar-header navbar-expand-lg border-bottom">
+                    <div class="container-fluid">
+                        <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                            <li class="nav-item topbar-user dropdown hidden-caret">
+                                <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                                    <div class="avatar-sm">
+                                        <img src="~/kaiadmin/assets/img/profile.jpg" alt="User" class="avatar-img rounded-circle" />
+                                    </div>
+                                    <span class="profile-username">
+                                        <span class="op-7">Hello,</span>
+                                        <span class="fw-bold">@User.Identity!.Name</span>
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-user animated fadeIn">
+                                    <div class="dropdown-user-scroll scrollbar-outer">
+                                        <li>
+                                            <div class="user-box text-center">
+                                                <div class="avatar-lg mx-auto">
+                                                    <img src="~/kaiadmin/assets/img/profile.jpg" alt="profile" class="avatar-img rounded" />
+                                                </div>
+                                                <div class="u-text mt-3">
+                                                    <h4>@User.Identity!.Name</h4>
+                                                    <p class="text-muted">Receptionist</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li><div class="dropdown-divider"></div></li>
+                                        <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Logout</a></li>
+                                    </div>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+        <div class="container">
+            <div class="page-inner">
+                <!-- Alert Messages -->
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container-fluid d-flex justify-content-between">
+                <div class="copyright">
+                    @DateTime.Now.Year © Hotel Booking System - Receptionist Panel
+                </div>
+                <div>Made with <i class="fa fa-heart heart text-danger"></i> by Group</div>
+            </div>
+        </footer>
+    </div>
+    </div>
+
+    <!-- Core JS Files -->
+    <script src="~/kaiadmin/assets/js/core/jquery-3.7.1.min.js"></script>
+    <script src="~/kaiadmin/assets/js/core/popper.min.js"></script>
+    <script src="~/kaiadmin/assets/js/core/bootstrap.min.js"></script>
+    <script src="~/kaiadmin/assets/js/kaiadmin.min.js"></script>
+
+    <!-- Toastr -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

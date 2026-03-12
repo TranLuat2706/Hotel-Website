@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h4 style="color: white">Sign in</h4>
+                </div>
+                <div class="card-body p-4">
+                    <div id="loginMessage"></div>
+
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Username</label>
+                            <input type="text" id="username" class="form-control form-control-lg"
+                                   placeholder="Enter your username" required autofocus />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Password</label>
+                            <input type="password" id="password" class="form-control form-control-lg"
+                                   placeholder="Enter your password" required />
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <small class="text-muted">
+                            Don't have an account?
+                            <a href="/Account/Register" class="text-decoration-none">Register here</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+
+        if (!username || !password) {
+            showMessage('Please enter both username and password.', 'danger');
+            return;
+        }
+
+        try {
+            // Bước 1: Gọi API để lấy JWT
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                // Bước 2: Lưu JWT vào localStorage (cho API dùng)
+                localStorage.setItem('token', result.token);
+                localStorage.setItem('username', result.username);
+                localStorage.setItem('userRole', result.role);
+
+                showMessage('Login successful! Redirecting...', 'success');
+
+                // Bước 3: TỰ ĐỘNG ĐĂNG NHẬP VÀO COOKIE AUTH (QUAN TRỌNG NHẤT!!!)
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '/Account/JwtToCookieLogin';
+                form.style.display = 'none';
+
+                const input = document.createElement('input');
+                input.name = 'jwt';
+                input.value = result.token;
+                form.appendChild(input);
+
+                document.body.appendChild(form);
+                form.submit(); // → Server sẽ nhận token → SignInAsync → vào được Admin ngay!
+
+            } else {
+                showMessage(result.message || 'Invalid username or password.', 'danger');
+            }
+        } catch (err) {
+            console.error(err);
+            showMessage('Connection error.', 'danger');
+        }
+    });
+
+    function showMessage(msg, type) {
+        const div = document.getElementById('loginMessage');
+        div.innerHTML = `
+            <div class="alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show mt-3">
+                ${msg}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>`;
+    }
+</script>

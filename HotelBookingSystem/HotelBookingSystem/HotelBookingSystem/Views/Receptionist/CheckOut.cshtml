@@ -1,0 +1,174 @@
+@model IEnumerable<HotelBookingSystem.Models.Booking>
+@{
+    ViewData["Title"] = "Check-Out Management";
+    Layout = "~/Views/Shared/_ReceptionistLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-warning text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-sign-out-alt me-2"></i>Check-Out Management
+                    </h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card bg-warning text-white">
+                                <div class="card-body text-center">
+                                    <h5>Check-Outs Today</h5>
+                                    <h2>@(Model?.Count() ?? 0)</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <h5>Processed</h5>
+                                    <h2>@(Model?.Where(b => b.BookingStatusId == 4).Count() ?? 0)</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-info text-white">
+                                <div class="card-body text-center">
+                                    <h5>Pending</h5>
+                                    <h2>@(Model?.Where(b => b.BookingStatusId != 4).Count() ?? 0)</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Check-Out List -->
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Room</th>
+                                        <th>Guest</th>
+                                        <th>Check-Out Date</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>#@booking.BookingId</strong>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div>
+                                                        <strong>@booking.Room?.RoomNumber</strong><br>
+                                                        <small class="text-muted">@booking.Room?.RoomType?.RoomTypeName</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <strong>@booking.UsernameNavigation?.Username</strong><br>
+                                                <small class="text-muted">@booking.UsernameNavigation?.Username</small>
+                                            </td>
+                                            <td>
+                                                <strong>@booking.CheckOut?.ToString("MMM dd, yyyy")</strong><br>
+                                                <small class="text-muted">@booking.CheckOut?.ToString("dddd")</small>
+                                            </td>
+                                            <td>
+                                                @switch (booking.BookingStatusId)
+                                                {
+                                                    case 1:
+                                                        <span class="badge bg-warning">Pending</span>
+                                                        break;
+                                                    case 2:
+                                                        <span class="badge bg-info">Confirmed</span>
+                                                        break;
+                                                    case 3:
+                                                        <span class="badge bg-danger">Cancelled</span>
+                                                        break;
+                                                    case 4:
+                                                        <span class="badge bg-success">Completed</span>
+                                                        break;
+                                                    default:
+                                                        <span class="badge bg-secondary">Unknown</span>
+                                                        break;
+                                                }
+                                            </td>
+                                            <td>
+                                                <strong>$@booking.TotalPrice?.ToString("F2")</strong>
+                                            </td>
+                                            <td>
+                                                @if (booking.BookingStatusId != 4)
+                                                {
+                                                    <form asp-action="ProcessCheckOut" method="post" class="d-inline">
+                                                        <input type="hidden" name="bookingId" value="@booking.BookingId" />
+                                                        <button type="submit" class="btn btn-warning btn-sm" 
+                                                                onclick="return confirm('Confirm check-out for this booking?')">
+                                                            <i class="fas fa-sign-out-alt"></i> Check-Out
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-success">
+                                                        <i class="fas fa-check"></i> Completed
+                                                    </span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="fas fa-calendar-times text-muted" style="font-size: 64px;"></i>
+                            <h4 class="text-muted mt-3">No Check-Outs Today</h4>
+                            <p class="text-muted">There are no scheduled check-outs for today.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    
+    .table th {
+        border-top: none;
+        font-weight: 600;
+    }
+    
+    .btn {
+        border-radius: 8px;
+    }
+    
+    .badge {
+        font-size: 0.8em;
+        padding: 6px 10px;
+        border-radius: 12px;
+    }
+</style>

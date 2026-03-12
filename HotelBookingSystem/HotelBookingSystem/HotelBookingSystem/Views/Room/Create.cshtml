@@ -1,0 +1,106 @@
+@model HotelBookingSystem.Models.Room
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Create Room";
+}
+
+<h1 style="text-align: center">Create</h1>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="RoomNumber" class="form-label"></label>
+        <input asp-for="RoomNumber" class="form-control" />
+        <span asp-validation-for="RoomNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RoomName" class="form-label"></label>
+        <input asp-for="RoomName" class="form-control" />
+        <span asp-validation-for="RoomName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="Price" class="form-label"></label>
+            <input asp-for="Price" class="form-control" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="MaxAdults" class="form-label"></label>
+            <input asp-for="MaxAdults" class="form-control" />
+            <span asp-validation-for="MaxAdults" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="MaxChildren" class="form-label"></label>
+            <input asp-for="MaxChildren" class="form-control" />
+            <span asp-validation-for="MaxChildren" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- CHECKBOXES: dùng form-check, KHÔNG dùng form-control -->
+    <!-- IsUnderMaintenance -->
+    <div class="form-check my-2">
+        <input class="form-check-input" type="checkbox" asp-for="IsUnderMaintenance" />
+        <label asp-for="IsUnderMaintenance" class="form-check-label"></label>
+        <span asp-validation-for="IsUnderMaintenance" class="text-danger"></span>
+    </div>
+
+    <!-- IsAvailable -->
+    <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" asp-for="IsAvailable" />
+        <label asp-for="IsAvailable" class="form-check-label"></label>
+        <span asp-validation-for="IsAvailable" class="text-danger"></span>
+    </div>
+
+
+
+    <div class="mb-3">
+        <label asp-for="RoomTypeId" class="form-label"></label>
+        <select asp-for="RoomTypeId" class="form-select" asp-items="ViewBag.RoomTypeId"></select>
+        <span asp-validation-for="RoomTypeId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label for="MainImageFile" class="form-label">Main Image</label>
+        <input asp-for="MainImageFile" type="file" class="form-control" />
+        <span asp-validation-for="MainImageFile" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Username" class="form-label"></label>
+        <select asp-for="Username" class="form-select" asp-items="ViewBag.Username"></select>
+        <span asp-validation-for="Username" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Back</a>
+</form>
+
+@section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+        <style>
+           
+            .form-check-input {
+                pointer-events: auto !important;
+            }
+
+            .form-check-label {
+                cursor: pointer;
+            }
+
+           
+            .form-check {
+                position: relative;
+                z-index: 1;
+            }
+        </style>
+    }

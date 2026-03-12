@@ -1,0 +1,60 @@
+@model HotelBookingSystem.Models.Booking
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Create Booking";
+}
+
+<h2>Create Booking</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- Thông tin client: Controller sẽ override Username và BookingStatusId -->
+    <input type="hidden" asp-for="Username" value="@User.Identity?.Name" />
+
+    <div class="mb-3">
+        <label asp-for="RoomId" class="form-label"></label>
+        <select asp-for="RoomId" class="form-select" asp-items="ViewBag.RoomId"></select>
+        <span asp-validation-for="RoomId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CheckIn" class="form-label"></label>
+        <input asp-for="CheckIn" class="form-control" type="date" />
+        <span asp-validation-for="CheckIn" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CheckOut" class="form-label"></label>
+        <input asp-for="CheckOut" class="form-control" type="date" />
+        <span asp-validation-for="CheckOut" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col mb-3">
+            <label asp-for="NumAdults" class="form-label"></label>
+            <input asp-for="NumAdults" class="form-control" type="number" min="1" />
+        </div>
+        <div class="col mb-3">
+            <label asp-for="NumChildren" class="form-label"></label>
+            <input asp-for="NumChildren" class="form-control" type="number" min="0" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StayDurationHours" class="form-label"></label>
+        <input asp-for="StayDurationHours" class="form-control" readonly type="number" min="1" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TotalPrice" class="form-label"></label>
+        <input asp-for="TotalPrice" class="form-control" readonly type="number" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PaymentMethod" class="form-label"></label>
+        <input asp-for="PaymentMethod" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>

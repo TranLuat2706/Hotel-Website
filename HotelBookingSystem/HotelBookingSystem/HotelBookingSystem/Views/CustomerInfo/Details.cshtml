@@ -1,0 +1,152 @@
+﻿@model HotelBookingSystem.Models.CustomerInfo
+@{
+    ViewData["Title"] = "Profile Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0" style="color: white">Personal Information</h4>
+        </div>
+        <div class="card-body p-4">
+            <table class="table table-striped table-hover align-middle">
+                <tbody>
+                    <tr>
+                        <th style="width: 200px;">Full Name</th>
+                        <td>@Model.FullName</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>@Model.Email</td>
+                    </tr>
+                    <tr>
+                        <th>Phone</th>
+                        <td>@Model.Phone</td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td>@Model.Address</td>
+                    </tr>
+                    <tr>
+                        <th>Date of Birth</th>
+                        <td>@Model.DateOfBirth?.ToString("dd/MM/yyyy")</td>
+                    </tr>
+                    <tr>
+                        <th>Gender</th>
+                        <td>@Model.Gender</td>
+                    </tr>
+                    <tr>
+                        <th>Username</th>
+                        <td>@Model.Username</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-action="Edit" asp-route-username="@Model.Username" class="btn btn-warning">
+                <i class="bi bi-pencil-square"></i> Edit Profile
+            </a>
+        </div>
+    </div>
+
+    <!-- Booking History Section -->
+    @if (ViewBag.Bookings != null && ((List<HotelBookingSystem.Models.Booking>)ViewBag.Bookings).Any())
+    {
+        <div class="card shadow-lg border-0 rounded-3 mt-4">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0" style="color: white">My Bookings</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Room</th>
+                                <th>Room Type</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Total Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in (List<HotelBookingSystem.Models.Booking>)ViewBag.Bookings)
+                            {
+                                var alreadyPaid = booking.Payments.Sum(p => p.Amount ?? 0m);
+                                var totalPrice = booking.TotalPrice ?? 0m;
+                                var due = totalPrice - alreadyPaid;
+                                var isFullyPaid = due <= 0;
+                                var isConfirmed = booking.BookingStatusId == 2; // Confirmed
+                                var isCancelled = booking.BookingStatusId == 3; // Cancelled
+                                var isCompleted = booking.BookingStatusId == 4; // Completed
+
+                                <tr>
+                                    <td><strong>#@booking.BookingId</strong></td>
+                                    <td>@booking.Room?.RoomNumber</td>
+                                    <td>@booking.Room?.RoomType?.RoomTypeName</td>
+                                    <td>@booking.CheckIn?.ToString("dd/MM/yyyy")</td>
+                                    <td>@booking.CheckOut?.ToString("dd/MM/yyyy")</td>
+                                    <td>$@totalPrice.ToString("N2")</td>
+                                    <td>
+                                        @if (booking.BookingStatusId == 1)
+                                        {
+                                            <span class="badge bg-warning">Pending</span>
+                                        }
+                                        else if (isConfirmed)
+                                        {
+                                            <span class="badge bg-success">Confirmed</span>
+                                        }
+                                        else if (isCancelled)
+                                        {
+                                            <span class="badge bg-danger">Cancelled</span>
+                                        }
+                                        else if (isCompleted)
+                                        {
+                                            <span class="badge bg-info">Completed</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@booking.BookingStatus?.StatusName</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <a asp-controller="Booking" asp-action="Details" asp-route-id="@booking.BookingId" 
+                                           class="btn btn-sm btn-info">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+                                        
+                                        @if (isConfirmed && !isFullyPaid && !isCancelled && !isCompleted)
+                                        {
+                                            <a asp-controller="Payment" asp-action="Create" asp-route-bookingId="@booking.BookingId" 
+                                               class="btn btn-sm btn-success mt-1">
+                                                <i class="bi bi-credit-card"></i> Pay Now
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-lg border-0 rounded-3 mt-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0" style="color: white">My Bookings</h4>
+            </div>
+            <div class="card-body text-center p-4">
+                <p class="text-muted">You don't have any bookings yet.</p>
+                <a asp-controller="Room" asp-action="Index" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Browse Rooms
+                </a>
+            </div>
+        </div>
+    }
+</div>
+

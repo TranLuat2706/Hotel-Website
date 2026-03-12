@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>@ViewData["Title"] - Hotel Booking</title>
+    <link rel="icon" href="~/img/core-img/favicon.png">
+    <link rel="stylesheet" href="~/style.css" asp-append-version="true" />
+</head>
+<body>
+    @await Html.PartialAsync("_PreloaderPartial")
+    @await Html.PartialAsync("_HeaderPartial")
+
+    @RenderBody()
+
+    @await Html.PartialAsync("_FooterPartial")
+
+    <script src="~/js/jquery.min.js" asp-append-version="true" ></script>
+    <script src="~/js/popper.min.js" asp-append-version="true" ></script>
+    <script src="~/js/bootstrap.min.js" asp-append-version="true" ></script>
+    <script src="~/js/roberto.bundle.js" asp-append-version="true" ></script>
+    <script src="~/js/default-assets/active.js" asp-append-version="true"></script>
+
+    @RenderSection("Scripts", required: false)
+    <script>
+        function goToBooking() {
+            const bookingId = "booking-section";
+            const homepage = "/";
+
+            if (window.location.pathname === homepage) {
+                document.getElementById(bookingId).scrollIntoView({ behavior: 'smooth' });
+            } else {
+                window.location.href = homepage + "?scrollToBooking=1";
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("scrollToBooking") === "1") {
+                const bookingSection = document.getElementById("booking-section");
+                if (bookingSection) {
+                    bookingSection.scrollIntoView({ behavior: 'smooth' });
+                }
+                history.replaceState(null, '', window.location.pathname);
+            }
+        });
+    </script>
+
+    @if (TempData["ProfileMessage"] != null)
+    {
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div class="toast align-items-center text-bg-success border-0 show" role="alert">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        @TempData["ProfileMessage"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        </div>
+    }
+    <script>
+        const toastElList = document.querySelectorAll('.toast');
+        toastElList.forEach(toastEl => {
+            const toast = new bootstrap.Toast(toastEl, { delay: 4000 });
+            toast.show();
+        });
+    </script>
+</body>
+</html>

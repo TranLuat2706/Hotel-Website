@@ -1,0 +1,140 @@
+@model IEnumerable<HotelBookingSystem.Models.Booking>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Bookings";
+    bool isAdmin = User.IsInRole("Admin");
+    string? me = User.Identity?.Name;
+    DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+
+    string FDate(DateOnly? d) => d.HasValue ? d.Value.ToString("dd/MM/yyyy") : "";
+    string FCurrency(decimal? v) => "$" + (v ?? 0m).ToString("#,0.##");
+}
+
+<h1>Bookings</h1>
+
+<div class="alert alert-info">
+    <i class="fas fa-info-circle"></i> <strong>Bookings are sorted by booking date</strong> - Newest bookings appear first!
+</div>
+
+@if (TempData["Success"] is string ok && !string.IsNullOrWhiteSpace(ok))
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle"></i> @ok
+        @if (TempData["RefundAmount"] != null)
+        {
+            <br/><strong>💰 Refund Amount: @TempData["RefundAmount"] VNĐ</strong>
+        }
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] is string err && !string.IsNullOrWhiteSpace(err))
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Booked At</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Guests</th>
+            <th>Room</th>
+            <th>Status</th>
+            <th class="text-end">Total</th>
+            <th class="text-end">Deposit</th>
+            <th style="width:220px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+    var isMine = string.Equals(item.Username, me, StringComparison.OrdinalIgnoreCase);
+    bool canCancel = !isAdmin
+                     && isMine
+                     && item.BookingStatusId == 1 // Pending
+                     && item.CheckIn.HasValue
+                     && item.CheckIn.Value > today;
+
+    <tr>
+        <td class="text-nowrap">
+            <small class="text-muted">
+                @(item.BookingDate?.ToString("dd/MM/yyyy") ?? "-")<br/>
+                @(item.BookingDate?.ToString("HH:mm:ss") ?? "")
+            </small>
+        </td>
+        <td>@FDate(item.CheckIn)</td>
+        <td>@FDate(item.CheckOut)</td>
+        <td>
+            @($"{item.NumAdults} adult" + (item.NumAdults > 1 ? "s" : "")
+              + (item.NumChildren > 0 ? $" + {item.NumChildren} child" + (item.NumChildren > 1 ? "ren" : "") : ""))
+        </td>
+
+        <!-- ROOM with thumbnail -->
+        <td class="d-flex align-items-center gap-2">
+            <img src="@(item.Room?.RoomType?.ImageUrl ?? Url.Content("~/images/Room.jpg"))"
+                 alt="Room photo"
+                 style="width:54px;height:36px;object-fit:cover;border-radius:6px;border:1px solid #ddd;" />
+            <span>
+                @(item.Room != null
+                    ? (string.IsNullOrWhiteSpace(item.Room.RoomName)
+                        ? $"Room {item.Room.RoomNumber}"
+                        : item.Room.RoomName)
+                    : "-")
+                <div class="text-muted small">
+                    @(item.Room?.RoomType?.RoomTypeName ?? "")
+                </div>
+            </span>
+        </td>
+
+        <td>
+            <span class="badge @(item.BookingStatusId switch { 1 => "bg-secondary", 2 => "bg-info", 3 => "bg-danger", 4 => "bg-success", _ => "bg-light text-dark" })">
+                @((item.BookingStatus?.StatusName) ?? item.BookingStatusId.ToString())
+            </span>
+        </td>
+
+        <td class="text-end">@FCurrency(item.TotalPrice)</td>
+        
+        <td class="text-end">
+            @if (item.DepositAmount.HasValue && item.DepositAmount.Value > 0)
+            {
+                <span class="badge bg-warning text-dark">@item.DepositAmount?.ToString("N0")</span>
+                @if (item.DepositPaid.HasValue && item.DepositPaid.Value > 0)
+                {
+                    <br/><small class="text-success">✓ Paid</small>
+                }
+                else
+                {
+                    <br/><small class="text-danger">✗ Unpaid</small>
+                }
+            }
+            else
+            {
+                <span class="text-muted">-</span>
+            }
+        </td>
+        <td>
+            <a asp-action="Details" asp-route-id="@item.BookingId" class="btn btn-sm btn-outline-secondary">Details</a>
+
+            @if (isAdmin)
+            {
+                <a asp-action="Delete" asp-route-id="@item.BookingId" class="btn btn-sm btn-outline-danger ms-1">Delete</a>
+            }
+            else if (canCancel)
+            {
+                <form asp-action="Cancel" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@item.BookingId" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger ms-1">Cancel</button>
+                </form>
+            }
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,232 @@
+@model IEnumerable<HotelBookingSystem.Models.Room>
+@{
+    ViewData["Title"] = "Room Status";
+    Layout = "~/Views/Shared/_ReceptionistLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-bed me-2"></i>Room Status Management
+                    </h4>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <h5>Total Rooms</h5>
+                                    <h2>@(Model?.Count() ?? 0)</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <h5>Available</h5>
+                                    <h2>@(Model?.Where(r => r.IsAvailable == true).Count() ?? 0)</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-danger text-white">
+                                <div class="card-body text-center">
+                                    <h5>Occupied</h5>
+                                    <h2>@(Model?.Where(r => r.IsAvailable == false).Count() ?? 0)</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-white">
+                                <div class="card-body text-center">
+                                    <h5>Maintenance</h5>
+                                    <h2>@(Model?.Where(r => r.IsUnderMaintenance == true).Count() ?? 0)</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Grid -->
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="row">
+                            @foreach (var room in Model.OrderBy(r => r.RoomNumber))
+                            {
+                                <div class="col-md-4 col-lg-3 mb-4">
+                                    <div class="card room-card @(room.IsUnderMaintenance ? "maintenance" : room.IsAvailable ? "available" : "occupied")">>
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">
+                                                <i class="fas fa-door-open me-2"></i>Room @room.RoomNumber
+                                            </h5>
+                                            <p class="card-text">
+                                                <strong>@room.RoomType?.RoomTypeName</strong><br>
+                                                <small>$@room.Price/night</small>
+                                            </p>
+                                            
+                                            <!-- Status Badge -->
+                                            <div class="mb-3">
+                                                @if (room.IsUnderMaintenance)
+                                                {
+                                                    <span class="badge bg-warning">Maintenance</span>
+                                                }
+                                                else if (room.IsAvailable)
+                                                {
+                                                    <span class="badge bg-success">Available</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Occupied</span>
+                                                }
+                                            </div>
+
+                                            <!-- Action Buttons -->
+                                            <div class="btn-group w-100" role="group">
+                                                @if (room.IsUnderMaintenance)
+                                                {
+                                                    <form asp-action="UpdateRoomStatus" method="post" class="d-inline w-50">
+                                                        <input type="hidden" name="roomId" value="@room.RoomId" />
+                                                        <input type="hidden" name="isAvailable" value="true" />
+                                                        <input type="hidden" name="isUnderMaintenance" value="false" />
+                                                        <button type="submit" class="btn btn-outline-success btn-sm w-100" 
+                                                                onclick="return confirm('Mark room as available?')">
+                                                            <i class="fas fa-check"></i> Available
+                                                        </button>
+                                                    </form>
+                                                    <form asp-action="UpdateRoomStatus" method="post" class="d-inline w-50">
+                                                        <input type="hidden" name="roomId" value="@room.RoomId" />
+                                                        <input type="hidden" name="isAvailable" value="false" />
+                                                        <input type="hidden" name="isUnderMaintenance" value="false" />
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm w-100" 
+                                                                onclick="return confirm('Mark room as occupied?')">
+                                                            <i class="fas fa-user"></i> Occupy
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else if (room.IsAvailable)
+                                                {
+                                                    <form asp-action="UpdateRoomStatus" method="post" class="d-inline w-50">
+                                                        <input type="hidden" name="roomId" value="@room.RoomId" />
+                                                        <input type="hidden" name="isAvailable" value="false" />
+                                                        <input type="hidden" name="isUnderMaintenance" value="false" />
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm w-100" 
+                                                                onclick="return confirm('Mark room as occupied?')">
+                                                            <i class="fas fa-user"></i> Occupy
+                                                        </button>
+                                                    </form>
+                                                    <form asp-action="UpdateRoomStatus" method="post" class="d-inline w-50">
+                                                        <input type="hidden" name="roomId" value="@room.RoomId" />
+                                                        <input type="hidden" name="isAvailable" value="false" />
+                                                        <input type="hidden" name="isUnderMaintenance" value="true" />
+                                                        <button type="submit" class="btn btn-outline-warning btn-sm w-100" 
+                                                                onclick="return confirm('Mark room for maintenance?')">
+                                                            <i class="fas fa-tools"></i> Maintenance
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <form asp-action="UpdateRoomStatus" method="post" class="d-inline w-50">
+                                                        <input type="hidden" name="roomId" value="@room.RoomId" />
+                                                        <input type="hidden" name="isAvailable" value="true" />
+                                                        <input type="hidden" name="isUnderMaintenance" value="false" />
+                                                        <button type="submit" class="btn btn-outline-success btn-sm w-100" 
+                                                                onclick="return confirm('Mark room as available?')">
+                                                            <i class="fas fa-check"></i> Available
+                                                        </button>
+                                                    </form>
+                                                    <form asp-action="UpdateRoomStatus" method="post" class="d-inline w-50">
+                                                        <input type="hidden" name="roomId" value="@room.RoomId" />
+                                                        <input type="hidden" name="isAvailable" value="false" />
+                                                        <input type="hidden" name="isUnderMaintenance" value="true" />
+                                                        <button type="submit" class="btn btn-outline-warning btn-sm w-100" 
+                                                                onclick="return confirm('Mark room for maintenance?')">
+                                                            <i class="fas fa-tools"></i> Maintenance
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="fas fa-bed text-muted" style="font-size: 64px;"></i>
+                            <h4 class="text-muted mt-3">No Rooms Found</h4>
+                            <p class="text-muted">No rooms are available in the system.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    
+    .room-card {
+        transition: transform 0.2s;
+        border-width: 2px;
+    }
+    
+    .room-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .room-card.available {
+        border-color: #28a745;
+        background: linear-gradient(145deg, #ffffff, #f8fff9);
+    }
+    
+    .room-card.occupied {
+        border-color: #dc3545;
+        background: linear-gradient(145deg, #ffffff, #fff8f8);
+    }
+    
+    .room-card.maintenance {
+        border-color: #ffc107;
+        background: linear-gradient(145deg, #ffffff, #fffef8);
+    }
+    
+    .btn {
+        border-radius: 8px;
+    }
+    
+    .badge {
+        font-size: 0.9em;
+        padding: 8px 12px;
+        border-radius: 12px;
+    }
+    
+    .btn-group .btn {
+        border-radius: 0;
+    }
+    
+    .btn-group .btn:first-child {
+        border-radius: 8px 0 0 8px;
+    }
+    
+    .btn-group .btn:last-child {
+        border-radius: 0 8px 8px 0;
+    }
+</style>

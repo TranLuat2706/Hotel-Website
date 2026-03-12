@@ -1,0 +1,282 @@
+﻿@model HotelBookingSystem.Models.Room
+@{
+    ViewData["Title"] = "Single Room";
+}
+
+<!-- Breadcrumb Area Start -->
+<div class="breadcrumb-area bg-img bg-overlay jarallax" style="background-image: url(@(Model.RoomImages?.FirstOrDefault()?.ImageUrl ?? Url.Content("~/img/bg-img/16.jpg")));">
+    <div class="container h-100">
+        <div class="row h-100 align-items-end">
+            <div class="col-12">
+                <div class="breadcrumb-content d-flex align-items-center justify-content-between pb-5">
+                    <h2 class="room-title">@Model.RoomName</h2>
+                    <h2 class="room-price">$@Model.Price <span>/ Per Night</span></h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb Area End -->
+<!-- Rooms Area Start -->
+<div class="roberto-rooms-area section-padding-100-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-8">
+                <!-- Single Room Details Area -->
+                <div class="single-room-details-area mb-50">
+
+                    <!-- Room Thumbnail Slides -->
+                    <div class="room-thumbnail-slides mb-50">
+                        <div id="room-thumbnail--slide" class="carousel slide" data-ride="carousel">
+                            <div class="carousel-inner">
+                                @if (Model.RoomImages != null && Model.RoomImages.Any())
+                                {
+                                    var first = true;
+                                    foreach (var img in Model.RoomImages)
+                                    {
+                                        <div class="carousel-item @(first ? "active" : "")">
+                                            <img src="@img.ImageUrl" class="d-block w-100" alt="@Model.RoomName" />
+                                        </div>
+                                        first = false;
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="carousel-item active">
+                                        <img src="~/img/bg-img/48.jpg" class="d-block w-100" alt="Default Room Image" />
+                                    </div>
+                                }
+                            </div>
+
+                            @if (Model.RoomImages != null && Model.RoomImages.Count > 1)
+                            {
+                                <ol class="carousel-indicators">
+                                    @{
+                                        var index = 0;
+                                        foreach (var img in Model.RoomImages)
+                                        {
+                                            <li data-target="#room-thumbnail--slide" data-slide-to="@index" class="@(index == 0 ? "active" : "")">
+                                                <img src="@img.ImageUrl" class="d-block w-100" alt="thumbnail" />
+                                            </li>
+                                            index++;
+                                        }
+                                    }
+                                </ol>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Room Features -->
+                    <div class="room-features-area d-flex flex-wrap mb-50">
+                        <h6>Capacity: <span>Max adults @Model.MaxAdults, children @Model.MaxChildren</span></h6>
+                        <h6>Bed: <span>@(Model.RoomType.RoomTypeName ?? "Standard")</span></h6>
+                    </div>
+
+                    <p>@(Model.Description ?? "No description available for this room.")</p>
+                </div>
+
+                <!-- Room Service -->
+                <div class="room-service mb-50">
+                    <h4>Room Services</h4>
+                    <ul>
+                        <li><img src="~/img/core-img/icon1.png" alt=""> Air Conditioning</li>
+                        <li><img src="~/img/core-img/icon2.png" alt=""> Free drinks</li>
+                        <li><img src="~/img/core-img/icon3.png" alt=""> Restaurant quality</li>
+                        <li><img src="~/img/core-img/icon4.png" alt=""> Cable TV</li>
+                        <li><img src="~/img/core-img/icon5.png" alt=""> Unlimited Wifi</li>
+                        <li><img src="~/img/core-img/icon6.png" alt=""> Service 24/24</li>
+                    </ul>
+                </div>
+
+                <!-- Room Review -->
+                <div class="room-review-area mb-100">
+                    <h4>Room Review</h4>
+                    @if (Model.Reviews != null && Model.Reviews.Any())
+                    {
+                        foreach (var r in Model.Reviews.OrderByDescending(x => x.CreatedAt))
+                        {
+                            <div class="single-review mb-40 p-3 rounded shadow-sm" style="background: #fafafa">
+                                <div class="d-flex align-items-center mb-2">
+                                    <h6 class="mr-3 mb-0">
+                                        @r.CustomerInfo?.Username
+                                    </h6>
+
+                                    <!-- Rating stars -->
+                                    <div>
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= r.Rating)
+                                            {
+                                                <span style="color: gold;">★</span>
+                                            }
+                                            else
+                                            {
+                                                <span style="color: #ccc;">☆</span>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                                <p class="mb-1">@r.Comment</p>
+                                <small class="text-muted">
+                                    @r.CreatedAt?.ToString("dd/MM/yyyy HH:mm")
+                                </small>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p>No reviews yet for this room.</p>
+                    }
+
+                    <hr />
+
+                    <!-- Add New Review -->
+                    <h5>Leave a Review</h5>
+
+                    <div id="reviewMessage"></div>
+                    <form id="reviewForm">
+                        <input type="hidden" name="RoomId" value="@Model.RoomId" />
+
+                        <div class="form-group mb-3">
+                            <label>Rating:</label>
+                            <div class="star-rating" role="radiogroup">
+                                @for (int i = 5; i >= 1; i--)
+                                {
+                                    <input type="radio" id="star-@i" name="Rating" value="@i" required />
+                                    <label for="star-@i" title="@i star">★</label>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label>Comment</label>
+                            <textarea class="form-control" name="Comment" rows="4" required placeholder="Share your experiences..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn roberto-btn">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <!-- Hotel Reservation Area -->
+                <div class="hotel-reservation--area mb-100">
+                    <form asp-action="BookNow" asp-controller="Home" method="post">
+                        <input type="hidden" name="roomId" value="@Model.RoomId" />
+
+                        <div class="form-group mb-30">
+                            <label for="checkIn">Date</label>
+                            <div class="input-daterange" id="datepicker">
+                                <div class="row no-gutters">
+                                    <div class="col-6">
+                                        <input type="date" class="form-control" name="checkIn" placeholder="Check In" required />
+                                    </div>
+                                    <div class="col-6">
+                                        <input type="date" class="form-control" name="checkOut" placeholder="Check Out" required />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-30">
+                            <label for="guests">Adults/Children</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <select name="numAdults" class="form-control">
+                                        @for (int i = 1; i <= 6; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-6">
+                                    <select name="numChildren" class="form-control">
+                                        @for (int i = 0; i <= 6; i++)
+                                        {
+                                            <option value="@i">@i</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn roberto-btn w-100">Book Now</button>
+                        </div>
+                    </form>
+                    <script>
+                        document.getElementById('reviewForm').addEventListener('submit', async function (e) {
+                            e.preventDefault();
+                            let token = localStorage.getItem('token');
+                                if (!token) {
+                                    // Lấy từ cookie nếu login bằng form
+                                    const cookieToken = document.cookie
+                                        .split('; ')
+                                        .find(row => row.startsWith('jwt_token='))
+                                        ?.split('=')[1];
+                                    token = cookieToken;
+                                }
+
+                        const roomId = parseInt(document.querySelector('input[name="RoomId"]').value);
+                        const selectedRating = document.querySelector('input[name="Rating"]:checked');
+                        const rating = selectedRating ? parseInt(selectedRating.value) : 0;
+                        const comment = document.querySelector('textarea[name="Comment"]').value.trim()
+
+                        if (!roomId || roomId <= 0) {
+                            showMessage('Error: Room code not found!', 'danger');
+                            return;
+                        }
+                        if (!rating || rating < 1 || rating > 5) {
+                            showMessage('Please select a rating from 1 to 5 stars!', 'danger');
+                            return;
+                        }
+                        if (!comment || comment.length < 5) {
+                            showMessage('Comment must be at least 5 characters long!', 'danger');
+                            return;
+                        }
+
+                        const reviewDto = {
+                            RoomId: roomId,
+                            Rating: rating,
+                            Comment: comment
+                        };
+
+                            try {
+                                const response = await fetch('/api/reviews', {  // ← CHỖ NÀY QUAN TRỌNG: DÙNG /api/reviews
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        ...(token && { 'Authorization': 'Bearer ' + token })
+                                    },
+                                    body: JSON.stringify(reviewDto)
+                                });
+
+                                if (response.ok) {
+                                    showMessage('Thank you for your review!', 'success');
+                                    this.reset();
+                                    // Reset sao vàng
+                                    document.querySelectorAll('.star-rating input').forEach(r => r.checked = false);
+                                    // Reload reviews nếu có
+                                    setTimeout(() => location.reload(), 1000);
+                                } else {
+                                    const error = await response.json();
+                                    showMessage(error.message || 'Failed to submit review!', 'danger');
+                                }
+                            } catch (err) {
+                                showMessage('Connection error. Please try again!', 'danger');
+                            }
+                        });
+
+                        function showMessage(msg, type) {
+                            const div = document.getElementById('reviewMessage');
+                            div.innerHTML = `<div class="alert alert-${type === 'success' ? 'success' : 'danger'} mt-3">${msg}</div>`;
+                            setTimeout(() => div.innerHTML = '', 5000);
+                        }
+                    </script>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Rooms Area End -->

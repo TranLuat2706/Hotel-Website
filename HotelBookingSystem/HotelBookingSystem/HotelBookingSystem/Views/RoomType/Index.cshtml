@@ -1,0 +1,69 @@
+@model IEnumerable<HotelBookingSystem.Models.RoomType>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Index";
+}
+
+<h2 style ="text-align: center">Room Types</h2>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create" asp-controller="RoomType">
+        <i class="fa fa-plus"></i> Create New Room Type
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Room Type ID</th>
+            <th>Room Type Name</th>
+            <th>Description</th>
+            <th>Amenities</th>
+            <th>Image</th>
+            <th style="width:200px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.RoomTypeId</td>
+                    <td>@item.RoomTypeName</td>
+                    <td>@item.Description</td>
+                    <td>@item.Amenities</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <div>
+                                <img src="@item.ImageUrl" alt="Room Type Image" 
+                                     style="width:100px; height:auto; max-height:80px;" 
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                                <div style="display:none; color:red; font-size:12px;">
+                                    <i class="fas fa-exclamation-triangle"></i> Lỗi tải ảnh<br />
+                                    <small>@item.ImageUrl</small>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="text-muted"><i class="fas fa-image"></i> Chưa có ảnh</span>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@item.RoomTypeId" asp-controller="RoomType">Edit</a>
+                        <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@item.RoomTypeId" asp-controller="RoomType">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No Room Types found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

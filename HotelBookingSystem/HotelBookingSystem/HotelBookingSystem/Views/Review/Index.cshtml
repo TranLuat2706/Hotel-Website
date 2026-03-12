@@ -1,0 +1,137 @@
+﻿@model IEnumerable<HotelBookingSystem.Models.Review>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Reviews";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex align-items-center">
+                    <h4 class="card-title">
+                        <i class="fa fa-star text-warning"></i>
+                        All reviews (@Model.Count() review(s))
+                    </h4>
+                    <button class="btn btn-primary btn-round ms-auto" onclick="location.reload()">
+                        <i class="fa fa-sync"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (!Model.Any())
+                {
+                    <div class="text-center py-5">
+                        <i class="fa fa-comment-slash fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No review from user yet.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>User</th>
+                                    <th>Room</th>
+                                    <th>Review</th>
+                                    <th>Comment</th>
+                                    <th>Sent</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    var index = 1;
+                                }
+                                @foreach (var r in Model)
+                                {
+                                    <tr>
+                                        <td>@index</td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar avatar-sm">
+                                                    <span class="avatar-title rounded-circle bg-primary">
+                                                        @(string.IsNullOrEmpty(r.CustomerInfo?.FullName) ? "G" : r.CustomerInfo.FullName[0].ToString().ToUpper())
+                                                    </span>
+                                                </div>
+                                                <div class="ms-3">
+                                                    <strong>@(r.CustomerInfo?.FullName ?? "Guest")</strong><br />
+                                                    <small class="text-muted">@(r.CustomerInfo?.Email ?? r.CustomerInfo?.Username)</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <strong>#@r.RoomId</strong><br />
+                                            <small class="text-success">@(r.Room?.RoomName ?? "This room is aready deleted.")</small>
+                                        </td>
+                                        <td>
+                                            @for (int i = 1; i <= 5; i++)
+                                            {
+                                                <i class="fa @(i <= r.Rating ? "fa-star text-warning" : "fa-star text-muted")"></i>
+                                            }
+                                            <span class="badge bg-warning text-dark ms-2">@r.Rating ★</span>
+                                        </td>
+                                        <td>
+                                            <div style="max-width: 300px;">
+                                                <em class="text-muted">"@r.Comment"</em>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <small>@r.CreatedAt?.ToString("dd/MM/yyyy HH:mm")</small>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-danger btn-sm"
+                                                    onclick="deleteReview(@r.ReviewId)" title="Delete">
+                                                <i class="fa fa-times"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    index++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function deleteReview(id) {
+            Swal.fire({
+                title: 'Do you want to delete this review?',
+                text: "This action cannot be undone!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Delete Now!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch(`/api/reviews/${id}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': 'Bearer ' + (localStorage.getItem('token') || '')
+                        }
+                    }).then(res => {
+                        if (res.ok) {
+                            Swal.fire('Deleted!', 'Review deleted successfully.', 'success')
+                                .then(() => location.reload());
+                        } else {
+                            Swal.fire('Error!', 'Cannot delete this review.', 'error');
+                        }
+                    }).catch(err => {
+                        console.error(err);
+                        Swal.fire('Error!', 'Connection error.', 'error');
+                    });
+                }
+            });
+        }
+    </script>
+}

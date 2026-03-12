@@ -1,0 +1,36 @@
+﻿@model IEnumerable<HotelBookingSystem.Models.Account>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Accounts";
+}
+
+<h1>Accounts</h1>
+
+<p>
+    <a class="btn btn-primary" href="@Url.Action("CreateAccount", "Account")"><i class="fa fa-plus"></i>Create New Account</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Account Type</th>
+            <th>Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Username</td>
+                <td>@item.AccountType?.AccountTypeName</td>
+                <td>@(item.IsActive ? "Yes" : "No")</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" href="@Url.Action("EditAccount", "Account", new { username = item.Username })">Edit</a>
+                    <a class="btn btn-sm btn-outline-danger" href="@Url.Action("DeleteAccount", "Account", new { username = item.Username })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

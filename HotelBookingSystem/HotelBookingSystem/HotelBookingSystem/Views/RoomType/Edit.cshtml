@@ -1,0 +1,257 @@
+@model HotelBookingSystem.Models.RoomType
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit";
+}
+
+<h1 style="text-align: center">Edit Room Type</h1>
+
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- Hiển thị thông báo thành công/lỗi từ TempData -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle"></i> @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-triangle"></i> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <!-- Hiển thị mọi lỗi ModelState (vd: trùng tên) -->
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <input type="hidden" asp-for="RoomTypeId" />
+
+            <div class="form-group mb-3">
+                <label asp-for="RoomTypeName" class="form-label"></label>
+                <input asp-for="RoomTypeName" class="form-control" placeholder="Ví dụ: Deluxe, Standard, Suite" />
+                <span asp-validation-for="RoomTypeName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Mô tả ngắn về loại phòng..."></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Amenities" class="form-label"></label>
+                <textarea asp-for="Amenities" class="form-control" rows="3" placeholder="TV, Wifi, Bữa sáng..."></textarea>
+                <span asp-validation-for="Amenities" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="form-label">
+                    <i class="fas fa-image"></i> Hình ảnh Room Type
+                </label>
+                
+                <!-- Hiển thị hình ảnh hiện tại -->
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div class="mb-3">
+                        <strong>Hình ảnh hiện tại:</strong><br />
+                        <img src="@Model.ImageUrl" alt="Current Image" class="img-thumbnail" style="max-width: 300px; max-height: 200px;" 
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <div style="display:none; color:red; font-size:12px;">
+                            <i class="fas fa-exclamation-triangle"></i> Lỗi tải ảnh hiện tại<br />
+                            <small>@Model.ImageUrl</small>
+                        </div>
+                    </div>
+                }
+                
+                <!-- Tab navigation -->
+                <ul class="nav nav-tabs" id="imageTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="upload-tab" data-bs-toggle="tab" data-bs-target="#upload" type="button" role="tab">
+                            <i class="fas fa-upload"></i> Upload File Mới
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="url-tab" data-bs-toggle="tab" data-bs-target="#url" type="button" role="tab">
+                            <i class="fas fa-link"></i> URL Mới
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="keep-tab" data-bs-toggle="tab" data-bs-target="#keep" type="button" role="tab">
+                            <i class="fas fa-save"></i> Giữ Ảnh Cũ
+                        </button>
+                    </li>
+                </ul>
+                
+                <!-- Tab content -->
+                <div class="tab-content border border-top-0 p-3" id="imageTabContent">
+                    <!-- Upload tab -->
+                    <div class="tab-pane fade show active" id="upload" role="tabpanel">
+                        <input type="file" class="form-control" name="imageFile" id="imageFile" accept="image/*" />
+                        <div class="form-text">
+                            <i class="fas fa-info-circle"></i> Upload file mới sẽ thay thế ảnh hiện tại. Chấp nhận: .jpg, .jpeg, .png, .gif, .webp (tối đa 5MB)
+                        </div>
+                        <!-- Preview upload -->
+                        <div id="uploadPreview" class="mt-3" style="display:none;">
+                            <strong>Preview ảnh mới:</strong><br />
+                            <img id="uploadImg" src="" alt="Upload Preview" class="img-thumbnail" style="max-width:300px; max-height:200px;" />
+                        </div>
+                    </div>
+                    
+                    <!-- URL tab -->
+                    <div class="tab-pane fade" id="url" role="tabpanel">
+                        <input asp-for="ImageUrl" type="url" class="form-control" placeholder="https://example.com/roomtype.jpg" id="imageUrl" />
+                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                        <div class="form-text">
+                            <i class="fas fa-info-circle"></i> Nhập URL hình ảnh mới để thay thế ảnh hiện tại
+                        </div>
+                        <!-- Preview URL -->
+                        <div id="urlPreview" class="mt-3" style="display:none;">
+                            <strong>Preview ảnh mới:</strong><br />
+                            <img id="urlImg" src="" alt="URL Preview" class="img-thumbnail" style="max-width:300px; max-height:200px;" />
+                        </div>
+                        <!-- Thông báo lỗi preview -->
+                        <div id="imgError" class="text-danger mt-2" style="display:none;">
+                            <i class="fas fa-exclamation-triangle"></i> Không thể tải hình. Kiểm tra URL hoặc dùng tab Upload.
+                        </div>
+                    </div>
+                    
+                    <!-- Keep current tab -->
+                    <div class="tab-pane fade" id="keep" role="tabpanel">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> Không thay đổi gì, giữ nguyên hình ảnh hiện tại.
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <strong>Ảnh sẽ được giữ nguyên:</strong><br />
+                            <img src="@Model.ImageUrl" alt="Keep Current" class="img-thumbnail" style="max-width:200px; max-height:150px;" />
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Bật client-side validation -->
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        (function () {
+            // URL Preview functionality
+            const urlInput = document.querySelector('#imageUrl');
+            const urlPreview = document.getElementById('urlPreview');
+            const urlImg = document.getElementById('urlImg');
+            const msg = document.getElementById('imgError');
+
+            // File Upload Preview functionality
+            const fileInput = document.getElementById('imageFile');
+            const uploadPreview = document.getElementById('uploadPreview');
+            const uploadImg = document.getElementById('uploadImg');
+
+            function showError(show) {
+                if (msg) msg.style.display = show ? 'block' : 'none';
+            }
+
+            // URL Preview
+            function updateUrlPreview() {
+                const url = (urlInput.value || '').trim();
+                urlPreview.style.display = 'none';
+                showError(false);
+
+                if (url && /^https?:\/\//i.test(url)) {
+                    urlImg.onload = null;
+                    urlImg.onerror = null;
+
+                    urlImg.onload = function () {
+                        urlPreview.style.display = 'block';
+                        showError(false);
+                    };
+
+                    urlImg.onerror = function () {
+                        urlPreview.style.display = 'none';
+                        showError(true);
+                        console.log('Không thể tải hình ảnh:', url);
+                    };
+
+                    urlImg.src = url;
+                }
+            }
+
+            // File Upload Preview
+            function updateFilePreview() {
+                const file = fileInput.files[0];
+                uploadPreview.style.display = 'none';
+
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        uploadImg.src = e.target.result;
+                        uploadPreview.style.display = 'block';
+                        
+                        // Clear URL when file is selected
+                        if (urlInput.value) {
+                            urlInput.value = '';
+                            urlPreview.style.display = 'none';
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            // Event listeners
+            if (urlInput) {
+                urlInput.addEventListener('input', updateUrlPreview);
+                urlInput.addEventListener('change', updateUrlPreview);
+                if (urlInput.value) updateUrlPreview();
+            }
+
+            if (fileInput) {
+                fileInput.addEventListener('change', updateFilePreview);
+            }
+
+            // Tab switching logic
+            document.getElementById('upload-tab').addEventListener('click', function() {
+                // Clear URL when switching to upload
+                if (fileInput.files.length > 0) {
+                    urlInput.value = '';
+                    urlPreview.style.display = 'none';
+                }
+            });
+
+            document.getElementById('url-tab').addEventListener('click', function() {
+                // Clear file when switching to URL
+                if (urlInput.value) {
+                    fileInput.value = '';
+                    uploadPreview.style.display = 'none';
+                }
+            });
+
+            document.getElementById('keep-tab').addEventListener('click', function() {
+                // Clear both when keeping current
+                fileInput.value = '';
+                urlInput.value = '';
+                uploadPreview.style.display = 'none';
+                urlPreview.style.display = 'none';
+                showError(false);
+            });
+        })();
+    </script>
+}

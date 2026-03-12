@@ -1,0 +1,25 @@
+﻿@model HotelBookingSystem.Models.AccountType
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Create Account Type";
+}
+
+<h2>Create Account Type</h2>
+
+<form asp-action="CreateAccountType" method="post">
+    <div class="form-group">
+        <label asp-for="AccountTypeName"></label>
+        <input asp-for="AccountTypeName" class="form-control" />
+        <span asp-validation-for="AccountTypeName" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Create</button>
+    <a asp-action="AccountType" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

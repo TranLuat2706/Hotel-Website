@@ -1,0 +1,63 @@
+﻿@model HotelBookingSystem.Models.CustomerInfo
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">Edit Personal Information</h4>
+        </div>
+        <div class="card-body p-4">
+            <form asp-action="Edit" asp-route-id="@Model.CustomerInfoId" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="CustomerInfoId" />
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <span class="form-label">Full Name</span>
+                        <input asp-for="FullName" class="form-control" placeholder="Full Name" />
+                    </div>
+                    <div class="col-md-6 ">
+                        <span class="form-label">Email</span>
+                        <input asp-for="Email" class="form-control" placeholder="Email" type="email" />
+                    </div>
+                    <div class="col-md-6 ">
+                        <span class="form-label">Phone</span>
+                        <input asp-for="Phone" class="form-control" placeholder="Phone Number" />
+                    </div>
+                    <div class="col-md-6 ">
+                        <span class="form-label">Address</span>
+                        <input asp-for="Address" class="form-control" placeholder="Address" />
+                    </div>
+                    <div class="col-md-6">
+                        <span class="form-label">Date Of Birth</span>
+                        <input asp-for="DateOfBirth" type="date" class="form-control" placeholder="Date of Birth" />
+                    </div>
+                    <div class="col-md-6 ">
+                        <span class="form-label">Gender</span>
+                        <select asp-for="Gender" class="form-select">
+                            <option value="">-- Select Gender --</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12">
+                        <span class="form-label">Username</span>
+                        <input asp-for="Username" class="form-control" placeholder="Username" readonly />
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <a asp-action="Details" asp-route-username="@Model.Username" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

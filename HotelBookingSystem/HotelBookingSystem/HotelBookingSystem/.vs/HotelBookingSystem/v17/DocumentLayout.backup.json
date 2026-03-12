@@ -1,0 +1,221 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\views\\booking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:views\\booking\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\views\\booking\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:views\\booking\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\views\\home\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:views\\home\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\controllers\\api\\bookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:controllers\\api\\bookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:models\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\views\\home\\singleroom.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:views\\home\\singleroom.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:models\\payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\migrations\\20251220012401_updatebookingmodelwithcomputedproperties.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:migrations\\20251220012401_updatebookingmodelwithcomputedproperties.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\migrations\\20251220012009_adddepositandbookingdatefields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:migrations\\20251220012009_adddepositandbookingdatefields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\views\\customerinfo\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:views\\customerinfo\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|c:\\users\\acer\\downloads\\vsc\\hotelbookingsystem\\hotelbookingsystem\\hotelbookingsystem\\controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3233D091-DECC-4D1B-8D55-2DBF6ED87EEE}|HotelBookingSystem.csproj|solutionrelative:controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 130,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 64,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Booking\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Index.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Booking\\Index.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Index.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAACkAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T11:58:16.235Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BookingsController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Controllers\\API\\BookingsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\API\\BookingsController.cs",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Controllers\\API\\BookingsController.cs",
+              "RelativeToolTip": "Controllers\\API\\BookingsController.cs",
+              "ViewState": "AgIAADEBAAAAAAAAAAAuwC0BAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T07:30:23.304Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Booking\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Booking\\Details.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Booking\\Details.cshtml",
+              "RelativeToolTip": "Views\\Booking\\Details.cshtml",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T07:23:58.306Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Checkout.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Home\\Checkout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Checkout.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Home\\Checkout.cshtml",
+              "RelativeToolTip": "Views\\Home\\Checkout.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAF0AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T06:59:49.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Payment.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Models\\Payment.cs",
+              "RelativeDocumentMoniker": "Models\\Payment.cs",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Models\\Payment.cs",
+              "RelativeToolTip": "Models\\Payment.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T06:47:09.793Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "20251220012401_UpdateBookingModelWithComputedProperties.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Migrations\\20251220012401_UpdateBookingModelWithComputedProperties.cs",
+              "RelativeDocumentMoniker": "Migrations\\20251220012401_UpdateBookingModelWithComputedProperties.cs",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Migrations\\20251220012401_UpdateBookingModelWithComputedProperties.cs",
+              "RelativeToolTip": "Migrations\\20251220012401_UpdateBookingModelWithComputedProperties.cs",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T06:45:58.899Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "20251220012009_AddDepositAndBookingDateFields.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Migrations\\20251220012009_AddDepositAndBookingDateFields.cs",
+              "RelativeDocumentMoniker": "Migrations\\20251220012009_AddDepositAndBookingDateFields.cs",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Migrations\\20251220012009_AddDepositAndBookingDateFields.cs",
+              "RelativeToolTip": "Migrations\\20251220012009_AddDepositAndBookingDateFields.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T06:46:27.867Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Models\\Booking.cs",
+              "RelativeDocumentMoniker": "Models\\Booking.cs",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Models\\Booking.cs",
+              "RelativeToolTip": "Models\\Booking.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAowFkAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T06:35:42.522Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SingleRoom.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Home\\SingleRoom.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\SingleRoom.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\Home\\SingleRoom.cshtml",
+              "RelativeToolTip": "Views\\Home\\SingleRoom.cshtml",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAAALcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T07:10:34.162Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CustomerController.cs",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Controllers\\CustomerController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CustomerController.cs",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Controllers\\CustomerController.cs",
+              "RelativeToolTip": "Controllers\\CustomerController.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAmwIAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-20T06:34:58.174Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\CustomerInfo\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\CustomerInfo\\Details.cshtml",
+              "ToolTip": "C:\\Users\\ACER\\Downloads\\VSC\\HotelBookingSystem\\HotelBookingSystem\\HotelBookingSystem\\Views\\CustomerInfo\\Details.cshtml",
+              "RelativeToolTip": "Views\\CustomerInfo\\Details.cshtml",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAuwH8AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-20T06:34:22.608Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

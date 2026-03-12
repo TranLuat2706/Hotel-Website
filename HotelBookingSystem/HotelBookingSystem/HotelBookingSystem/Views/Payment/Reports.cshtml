@@ -1,0 +1,213 @@
+@model List<HotelBookingSystem.Models.Payment>
+@{
+    ViewData["Title"] = "Payment Reports";
+    Layout = "_AdminLayout";
+}
+
+<h2>Payment Reports & Analytics</h2>
+
+<!-- Filter Form -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5>Filter Options</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" asp-action="Reports">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="startDate">Start Date:</label>
+                    <input type="date" class="form-control" name="startDate" value="@ViewBag.StartDate?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-4">
+                    <label for="endDate">End Date:</label>
+                    <input type="date" class="form-control" name="endDate" value="@ViewBag.EndDate?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <a href="@Url.Action("Reports")" class="btn btn-secondary ms-2">Reset</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Summary Statistics -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h4>@ViewBag.TotalRevenue?.ToString("C")</h4>
+                <p>Total Revenue</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h4>@ViewBag.TotalTransactions</h4>
+                <p>Total Transactions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h4>@((ViewBag.TotalTransactions > 0) ? (ViewBag.TotalRevenue / ViewBag.TotalTransactions).ToString("C") : "$0")</h4>
+                <p>Average Transaction</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h4>@((ViewBag.EndDate - ViewBag.StartDate)?.Days + 1) days</h4>
+                <p>Report Period</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Revenue by Room Type -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Revenue by Room Type</h5>
+            </div>
+            <div class="card-body">
+                @if(ViewBag.RoomTypeRevenue != null)
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Room Type</th>
+                                    <th>Revenue</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach(var item in ViewBag.RoomTypeRevenue)
+                                {
+                                    <tr>
+                                        <td>@item.RoomType</td>
+                                        <td>@item.Revenue.ToString("C")</td>
+                                        <td>@((ViewBag.TotalRevenue > 0) ? ((item.Revenue / ViewBag.TotalRevenue) * 100).ToString("F1") : "0")%</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Daily Revenue Trend</h5>
+            </div>
+            <div class="card-body">
+                @if(ViewBag.DailyRevenue != null)
+                {
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Revenue</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach(var item in ViewBag.DailyRevenue)
+                                {
+                                    <tr>
+                                        <td>@item.Date?.ToString("MMM dd, yyyy")</td>
+                                        <td>@item.Revenue.ToString("C")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Transactions -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5>Payment Transactions</h5>
+        <a href="@Url.Action("Index")" class="btn btn-outline-primary btn-sm">View All Payments</a>
+    </div>
+    <div class="card-body">
+        @if(Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Date</th>
+                            <th>Booking ID</th>
+                            <th>Customer</th>
+                            <th>Room</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var payment in Model)
+                        {
+                            <tr>
+                                <td>@payment.PaymentId</td>
+                                <td>@payment.PaymentDate?.ToString("MM/dd/yyyy HH:mm")</td>
+                                <td>
+                                    <a href="@Url.Action("Details", "Booking", new { id = payment.BookingId })">
+                                        #@payment.BookingId
+                                    </a>
+                                </td>
+                                <td>@payment.Booking?.UsernameNavigation?.Username</td>
+                                <td>
+                                    @payment.Booking?.Room?.RoomNumber 
+                                    (@payment.Booking?.Room?.RoomType?.RoomTypeName)
+                                </td>
+                                <td class="text-success fw-bold">@payment.Amount?.ToString("C")</td>
+                                <td>@payment.PaymentMethod</td>
+                                <td>
+                                    <a href="@Url.Action("Details", new { id = payment.PaymentId })" 
+                                       class="btn btn-outline-info btn-sm">View</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <h6>No payment transactions found</h6>
+                <p>There are no payments in the selected date range.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-set end date when start date changes
+        document.querySelector('input[name="startDate"]').addEventListener('change', function() {
+            const startDate = new Date(this.value);
+            const endDateInput = document.querySelector('input[name="endDate"]');
+            
+            if (!endDateInput.value || new Date(endDateInput.value) < startDate) {
+                const endDate = new Date(startDate);
+                endDate.setMonth(endDate.getMonth() + 1);
+                endDateInput.value = endDate.toISOString().split('T')[0];
+            }
+        });
+    </script>
+}

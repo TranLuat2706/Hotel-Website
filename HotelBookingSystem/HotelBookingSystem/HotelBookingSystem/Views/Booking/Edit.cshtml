@@ -1,0 +1,112 @@
+@model HotelBookingSystem.Models.Booking
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Edit Booking";
+}
+
+<h1 class="mb-3" style="text-align:center;">Edit Booking</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="BookingId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Dates -->
+            <div class="form-group mb-3">
+                <label asp-for="CheckIn" class="form-label">Check In</label>
+                <input asp-for="CheckIn" type="date" class="form-control" />
+                <span asp-validation-for="CheckIn" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="CheckOut" class="form-label">Check Out</label>
+                <input asp-for="CheckOut" type="date" class="form-control" />
+                <span asp-validation-for="CheckOut" class="text-danger"></span>
+            </div>
+
+            <!-- Room Images -->
+            <div class="mb-3">
+                <label class="form-label">Room</label>
+                <div>
+                    @if (Model.Room?.RoomImages != null && Model.Room.RoomImages.Any())
+                    {
+                        foreach (var img in Model.Room.RoomImages)
+                        {
+                            <img src="@Url.Content("~/images/rooms/" + img.ImageUrl)"
+                                 alt="Room Image" style="max-width:100px; margin-right:10px;" />
+                        }
+                    }
+                    else
+                    {
+                        <p>No images available</p>
+                    }
+
+                    <p>@Model.Room?.RoomNumber</p>
+
+                    <label>Upload new images (optional):</label>
+                    <input type="file" name="RoomImages" multiple class="form-control" />
+                </div>
+            </div>
+
+            <!-- Guests -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="NumAdults" class="form-label">Adults</label>
+                    <input asp-for="NumAdults" type="number" min="1" class="form-control" />
+                    <span asp-validation-for="NumAdults" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="NumChildren" class="form-label">Children</label>
+                    <input asp-for="NumChildren" type="number" min="0" class="form-control" />
+                    <span asp-validation-for="NumChildren" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Stay Duration -->
+            <div class="form-group mb-3">
+                <label asp-for="StayDurationHours" class="form-label">Stay Duration (hours)</label>
+                <input asp-for="StayDurationHours" type="number" min="0" class="form-control" />
+                <span asp-validation-for="StayDurationHours" class="text-danger"></span>
+            </div>
+
+            <!-- Total Price -->
+            <div class="form-group mb-3">
+                <label asp-for="TotalPrice" class="form-label">Total Price ($)</label>
+                <input asp-for="TotalPrice" type="number" step="0.01" class="form-control" />
+                <span asp-validation-for="TotalPrice" class="text-danger"></span>
+            </div>
+
+            <!-- Booking Status (readonly) -->
+            <div class="mb-3">
+                <label class="form-label">Booking Status</label>
+                <input class="form-control" value="@(Model.BookingStatus?.StatusName ?? "N/A")" readonly />
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-group mb-4">
+                <label asp-for="PaymentMethod" class="form-label">Payment Method</label>
+                <input asp-for="PaymentMethod" class="form-control" />
+                <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+            </div>
+
+            <!-- Customer (readonly) -->
+            <div class="mb-3">
+                <label class="form-label">Customer</label>
+                <input class="form-control" value="@(Model.UsernameNavigation?.Username ?? "N/A")" readonly />
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

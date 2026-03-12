@@ -1,0 +1,287 @@
+@model HotelBookingSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Details";
+    bool isAdmin = User.IsInRole("Admin");
+    string? me = User.Identity?.Name;
+    DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+
+    string FDate(DateOnly? d) => d.HasValue ? d.Value.ToString("dd/MM/yyyy") : "";
+    string FCurrency(decimal? v) => "$" + (v ?? 0m).ToString("#,0.##");
+    string source = ViewBag.Source as string ?? "Customer"; // mặc định Customer
+    @if (source == "Admin")
+    {
+        Layout = "_AdminLayout";
+    } else
+    {
+        Layout = "_Layout";
+    }
+
+    bool canCancel = !isAdmin
+    && string.Equals(Model.Username, me, StringComparison.OrdinalIgnoreCase)
+    && (Model.BookingStatusId == 1 || Model.BookingStatusId == 2)  // Pending hoặc Confirmed
+    && Model.CheckIn.HasValue
+    && Model.CheckIn.Value >= today
+    && !Model.CancellationDate.HasValue; // Chưa bị hủy
+    var successMsg = TempData["Success"] as string;
+    var refundAmount = TempData["RefundAmount"];
+}
+
+<h1>Booking Details</h1>
+
+<div class="mb-3">
+    <img src="@(Model.Room?.RoomType?.ImageUrl ?? Url.Content("~/images/room-placeholder.jpg"))" alt="Room photo"
+         style="width:100%;max-height:360px;object-fit:cover;border-radius:10px;border:1px solid #eee;" />
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Check In</dt>
+            <dd class="col-sm-9">@FDate(Model.CheckIn)</dd>
+
+            <dt class="col-sm-3">Check Out</dt>
+            <dd class="col-sm-9">@FDate(Model.CheckOut)</dd>
+
+            <dt class="col-sm-3">Guests</dt>
+            <dd class="col-sm-9">
+                @Model.NumAdults @(Model.NumChildren > 0 ? $"+ {Model.NumChildren} child" +
+                                (Model.NumChildren > 1 ? "ren" : "") : "")
+            </dd>
+
+            <dt class="col-sm-3">Room</dt>
+            <dd class="col-sm-9">
+                @if (Model.Room != null)
+                {
+                    @(string.IsNullOrWhiteSpace(Model.Room.RoomName) ? $"Room {Model.Room.RoomNumber}" :
+                                    Model.Room.RoomName)
+                                }
+                else
+                {
+                    @("-")
+                }
+            </dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">
+                <span class="badge @(Model.BookingStatusId switch { 1 => "bg-secondary", 2 => "bg-info", 3 => "bg-danger", 4 => "bg-success", _ => "bg-light text-dark" })">
+                    @((Model.BookingStatus?.StatusName) ?? Model.BookingStatusId.ToString())
+                </span>
+            </dd>
+
+            <dt class="col-sm-3">Stay (hours)</dt>
+            <dd class="col-sm-9">@Model.StayDurationHours</dd>
+
+            <dt class="col-sm-3">Total Price</dt>
+            <dd class="col-sm-9 fw-semibold">@FCurrency(Model.TotalPrice)</dd>
+
+            @if (Model.DepositAmount.HasValue && Model.DepositAmount.Value > 0)
+            {
+                <dt class="col-sm-3 text-warning">⭐ Deposit (30%)</dt>
+                <dd class="col-sm-9">
+                    <span class="badge bg-warning text-dark">@Model.DepositAmount?.ToString("N0") VNĐ</span>
+                    @if (Model.DepositPaid.HasValue && Model.DepositPaid.Value > 0)
+                    {
+                        <span class="text-success ms-2">
+                            ✓ Paid: @Model.DepositPaid?.ToString("N0") VNĐ
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-danger ms-2">✗ Not paid yet</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">📅 Booking Date</dt>
+                <dd class="col-sm-9">@Model.BookingDate?.ToString("dd/MM/yyyy HH:mm:ss")</dd>
+
+                @if (Model.DepositDeadline.HasValue)
+                {
+                    <dt class="col-sm-3">⏰ Deposit Deadline</dt>
+                    <dd class="col-sm-9">
+                        <span class="@(Model.IsDepositOverdue ? "text-danger" : "text-warning")">@Model.DepositDeadline?.ToString("dd/MM/yyyy HH:mm")</span>
+                        <small class="text-muted">(24 hours from booking)</small>
+                    </dd>
+                }
+
+                @if (Model.PaymentDeadline.HasValue || (Model.BookingDate.HasValue && Model.CheckIn.HasValue))
+                {
+                    DateTime? calculatedDeadline = null;
+                    if (Model.BookingDate.HasValue && Model.CheckIn.HasValue)
+                    {
+                        var checkInDateTime = Model.CheckIn.Value.ToDateTime(TimeOnly.MinValue);
+                        var hoursUntilCheckIn = (checkInDateTime - Model.BookingDate.Value).TotalHours;
+                        calculatedDeadline = hoursUntilCheckIn > 48 
+                            ? checkInDateTime.AddHours(-48)
+                            : Model.BookingDate.Value.AddHours(1);
+                    }
+                    var displayDeadline = calculatedDeadline ?? Model.PaymentDeadline;
+                    
+                    <dt class="col-sm-3">💳 Full Payment Deadline</dt>
+                    <dd class="col-sm-9">
+                        <span class="text-info">@displayDeadline?.ToString("dd/MM/yyyy HH:mm")</span>
+                        <small class="text-muted">(48 hours before check-in or 1 hour if booking too close)</small>
+                    </dd>
+                }
+            }
+
+            @if (Model.CancellationDate.HasValue)
+            {
+                <dt class="col-sm-3 text-danger">❌ Cancelled On</dt>
+                <dd class="col-sm-9 text-danger">
+                    @Model.CancellationDate?.ToString("dd/MM/yyyy HH:mm:ss")
+                </dd>
+
+                @if (!string.IsNullOrEmpty(Model.CancellationReason))
+                {
+                    <dt class="col-sm-3">Reason</dt>
+                    <dd class="col-sm-9">@Model.CancellationReason</dd>
+                }
+            }
+
+            <dt class="col-sm-3">Customer</dt>
+            <dd class="col-sm-9">@Model.Username</dd>
+        </dl>
+    </div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(successMsg))
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="fa fa-check-circle"></i> @successMsg
+        @if (refundAmount != null)
+        {
+            <br/><strong>💰 Refund: @refundAmount VNĐ</strong>
+        }
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="mb-3">
+    
+
+    @if (source == "Admin")
+    {
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+        <a asp-action="Edit" asp-route-id="@Model.BookingId" class="btn btn-primary ms-2">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.BookingId" class="btn btn-outline-danger ms-2">Delete</a>
+    }else
+    {
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back To Homepage</a>
+    }
+
+
+    @if (canCancel)
+    {
+        <form asp-controller="Booking" asp-action="Cancel" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.BookingId" />
+            <input type="hidden" name="cancellationReason" value="Customer cancelled" />
+            <button type="submit" class="btn btn-outline-danger ms-2" onclick="return confirm('Are you sure you want to cancel this booking?')">
+                Cancel Booking
+            </button>
+        </form>
+    }
+</div>
+
+@if (source == "Admin")
+{
+    <!-- Admin: đổi trạng thái nhanh -->
+    <div class="card mb-3">
+        <div class="card-header">Update Status</div>
+        <div class="card-body">
+            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.BookingId" />
+                <input type="hidden" name="statusId" value="2" />
+                <button type="submit" class="btn btn-info me-2">Confirm</button>
+            </form>
+
+            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.BookingId" />
+                <input type="hidden" name="statusId" value="3" />
+                <button type="submit" class="btn btn-warning me-2">Cancel</button>
+            </form>
+
+            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.BookingId" />
+                <input type="hidden" name="statusId" value="4" />
+                <button type="submit" class="btn btn-success">Complete</button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (source == "Admin" && Model.Payments != null && Model.Payments.Any())
+{
+    <div class="card mb-3">
+        <div class="card-header">Payments</div>
+        <div class="card-body p-0">
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th class="text-end">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Payments.OrderByDescending(x => x.PaymentDate))
+                    {
+                        <tr>
+                            <td>
+                                @(p.PaymentDate.HasValue
+                                                        ? p.PaymentDate.Value.ToString("dd/MM/yyyy HH:mm")
+                                                        : "")
+                    </td>
+                    <td class="text-end">@FCurrency(p.Amount)</td>
+                </tr>
+                                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (source == "Admin" || (string.Equals(Model.Username, me, StringComparison.OrdinalIgnoreCase)
+&& Model.BookingStatusId != 3 /* not Cancelled */))
+{
+    <div class="card mb-3">
+        <div class="card-header"> Payment information
+        </div>
+        <div class="card-body">
+            @{
+                var alreadyPaid = Model.Payments?.Sum(p => p.Amount ?? 0m) ?? 0m;
+                var total = Model.TotalPrice ?? 0m;
+                var due = total - alreadyPaid;
+            }
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Total amount:</strong> <span class="text-primary">$ @total.ToString("N0")</span></p>
+                    <p><strong>Amount paid:</strong> <span class="text-success">$ @alreadyPaid.ToString("N0")</span></p>
+                    <p><strong>Remaining:</strong> <span class="text-danger">$ @due.ToString("N0")</span></p>
+                </div>
+                <div class="col-md-6 d-flex justify-content-end align-items-start">
+                    @if (due > 0)
+                    {
+                        <a asp-controller="Payment" asp-action="Create" asp-route-bookingId="@Model.BookingId"
+                           class="btn btn-success float-end">
+                            Pay Now
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success fs-6"> Payment sucessful
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
